@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="form-wrap">
+    <div class="form-card">
+        <p class="eyebrow">FARMER CONTACT</p>
+
+        <h1>{{ crop.crop_name }}</h1>
+
+        <p class="price">
+            ₹{{ "%.2f"|format(crop.price) }} / {{ crop.unit }}
+        </p>
+
+        <p>
+            {{ crop.quantity }} {{ crop.unit }} available · {{ crop.location }}
+        </p>
+
+        <hr>
+
+        <h2>{{ crop.farmer_name }}</h2>
+
+        <p>
+            Phone:
+            <a href="tel:{{ crop.farmer_phone }}">
+                {{ crop.farmer_phone }}
+            </a>
+        </p>
+
+        <p>
+            Email:
+            <a href="mailto:{{ crop.farmer_email }}">
+                {{ crop.farmer_email }}
+            </a>
+        </p>
+
+        <p class="muted">
+            Contact the farmer directly to discuss availability and purchase.
+            Online payment and delivery are not included in this project version.
+        </p>
+
+        <a class="button" href="{{ url_for('home') }}">
+            Back to marketplace
+        </a>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">FRESH · LOCAL · DIRECT</p><h1>Buy fresh crops directly from local farmers.</h1>
+  <p>Check availability, compare prices and contact farmers without middlemen.</p>
+  <a class="button" href="{{ url_for('register') }}">Join the marketplace</a></div>
+  <div class="hero-icon">🌱</div>
+</section>
+<section class="section-head"><div><h2>Available crops</h2><p>Search by crop name or village / town.</p></div><span class="pill">{{ crops|length }} listings</span></section>
+<form class="searchbar" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search crop (e.g. Tomato)">
+  <input name="location" value="{{ location }}" placeholder="Location (e.g. Hassan)">
+  <button class="button">Search</button><a class="button light" href="{{ url_for('home') }}">Clear</a>
+</form>
+<div class="cards">
+{% for crop in crops %}
+  <article class="crop-card"><div class="crop-icon">🥬</div><div class="card-body">
+    <span class="tag">{{ crop.location }}</span><h3>{{ crop.crop_name }}</h3>
+    <p class="price">₹{{ "%.2f"|format(crop.price) }} <small>/ {{ crop.unit }}</small></p>
+    <p>{{ crop.quantity }} {{ crop.unit }} available</p><p class="muted">Farmer: {{ crop.farmer_name }}</p>
+    {% if crop.description %}<p>{{ crop.description }}</p>{% endif %}
+    <a class="button full" href="{{ url_for('contact', crop_id=crop.id) }}">View & contact farmer</a>
+  </div></article>
+{% else %}<div class="empty">No crops found. Try another crop name or location.</div>{% endfor %}
+</div>{% endblock %}

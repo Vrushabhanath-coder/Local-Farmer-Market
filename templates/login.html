@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<div class="form-wrap"><h1>Login</h1><p class="muted">Access your farmer or consumer dashboard.</p>
+<form method="post" class="form-card"><label>Email</label><input type="email" name="email" required>
+<label>Password</label><input type="password" name="password" required>
+<button class="button full">Login</button><p class="muted">New here? <a href="{{ url_for('register') }}">Create an account</a>.</p></form></div>{% endblock %}

@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-title">
+    <div>
+        <p class="eyebrow">FARMER WORKSPACE</p>
+        <h1>Welcome, {{ session.name }} 👋</h1>
+        <p class="muted">Manage your crop listings and share current market information.</p>
+    </div>
+    <a class="button" href="{{ url_for('add_crop') }}">＋ Add new crop</a>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <span>My crop listings</span>
+        <strong>{{ count }}</strong>
+    </div>
+    <div class="stat">
+        <span>Account type</span>
+        <strong>Farmer</strong>
+    </div>
+    <div class="stat">
+        <span>Marketplace</span>
+        <strong>Local</strong>
+    </div>
+</div>
+
+<h2>My crop listings</h2>
+
+<div class="table-wrap">
+<table>
+<tr>
+    <th>Crop</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Location</th>
+    <th>Action</th>
+</tr>
+
+{% for c in crops %}
+<tr>
+    <td>{{ c.crop_name }}</td>
+    <td>₹{{ "%.2f"|format(c.price) }}/{{ c.unit }}</td>
+    <td>{{ c.quantity }} {{ c.unit }}</td>
+    <td>{{ c.location }}</td>
+    <td>
+        <form method="post" action="{{ url_for('delete_crop', crop_id=c.id) }}">
+            <button class="danger-button"
+                onclick="return confirm('Delete this listing?')">
+                Delete
+            </button>
+        </form>
+    </td>
+</tr>
+{% else %}
+<tr>
+    <td colspan="5">You have not added any crops yet. Click “Add new crop”.</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-title">
+    <div>
+        <p class="eyebrow">CONSUMER WORKSPACE</p>
+        <h1>Welcome, {{ session.name }} 👋</h1>
+        <p class="muted">Find fresh crops directly from local farmers.</p>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <span>Available crop listings</span>
+        <strong>{{ total }}</strong>
+    </div>
+    <div class="stat">
+        <span>Account type</span>
+        <strong>Consumer</strong>
+    </div>
+    <div class="stat">
+        <span>Marketplace</span>
+        <strong>Local</strong>
+    </div>
+</div>
+
+<h2>Available crops</h2>
+
+<div class="cards">
+{% for c in crops %}
+    <article class="crop-card">
+        <div class="crop-icon">🥕</div>
+        <div class="card-body">
+            <span class="tag">{{ c.location }}</span>
+            <h3>{{ c.crop_name }}</h3>
+            <p class="price">
+                ₹{{ "%.2f"|format(c.price) }}
+                <small>/ {{ c.unit }}</small>
+            </p>
+            <p>{{ c.quantity }} {{ c.unit }} available</p>
+            <p class="muted">Farmer: {{ c.farmer_name }}</p>
+            <a class="button full" href="{{ url_for('contact', crop_id=c.id) }}">
+                Contact farmer
+            </a>
+        </div>
+    </article>
+{% else %}
+    <div class="empty">No listings yet.</div>
+{% endfor %}
+</div>
+
+{% endblock %}
